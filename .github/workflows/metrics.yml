@@ -24,7 +24,7 @@ jobs:
       - uses: lowlighter/metrics@latest
         with:
           filename: metrics/overview.svg
-          token: ${{ secrets.GH_TOKEN }}
+          token: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
           user: mohamedx2
           template: classic
           base: header, activity, community, repositories
@@ -36,7 +36,7 @@ jobs:
       - uses: lowlighter/metrics@latest
         with:
           filename: metrics/languages.svg
-          token: ${{ secrets.GH_TOKEN }}
+          token: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
           user: mohamedx2
           base: ""
           plugin_languages: yes
@@ -52,7 +52,7 @@ jobs:
       - uses: lowlighter/metrics@latest
         with:
           filename: metrics/calendar.svg
-          token: ${{ secrets.GH_TOKEN }}
+          token: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
           user: mohamedx2
           base: ""
           plugin_isocalendar: yes
@@ -64,7 +64,7 @@ jobs:
       - uses: lowlighter/metrics@latest
         with:
           filename: metrics/achievements.svg
-          token: ${{ secrets.GH_TOKEN }}
+          token: ${{ secrets.METRICS_TOKEN || secrets.GITHUB_TOKEN }}
           user: mohamedx2
           base: ""
           plugin_achievements: yes
