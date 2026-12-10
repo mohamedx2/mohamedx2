@@ -1,0 +1,1 @@
+Auto-generated profile metrics. See .github/workflows/metrics.yml on main.
