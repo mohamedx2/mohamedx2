@@ -1,0 +1,75 @@
+name: Metrics
+
+on:
+  schedule:
+    - cron: "30 */12 * * *" # every 12 hours
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: [.github/workflows/metrics.yml]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: metrics
+  cancel-in-progress: false
+
+jobs:
+  metrics:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      # Profile overview: activity, community, repositories
+      - uses: lowlighter/metrics@latest
+        with:
+          filename: metrics/overview.svg
+          token: ${{ secrets.GH_TOKEN }}
+          user: mohamedx2
+          template: classic
+          base: header, activity, community, repositories
+          config_timezone: Africa/Tunis
+          committer_branch: metrics
+          committer_message: "chore: update overview metrics"
+
+      # Most used languages
+      - uses: lowlighter/metrics@latest
+        with:
+          filename: metrics/languages.svg
+          token: ${{ secrets.GH_TOKEN }}
+          user: mohamedx2
+          base: ""
+          plugin_languages: yes
+          plugin_languages_ignored: html, css, scss, dockerfile, makefile, shell, batchfile, procfile
+          plugin_languages_limit: 8
+          plugin_languages_sections: most-used
+          plugin_languages_details: percentage
+          plugin_languages_threshold: 1%
+          committer_branch: metrics
+          committer_message: "chore: update language metrics"
+
+      # Contribution calendar (full year)
+      - uses: lowlighter/metrics@latest
+        with:
+          filename: metrics/calendar.svg
+          token: ${{ secrets.GH_TOKEN }}
+          user: mohamedx2
+          base: ""
+          plugin_isocalendar: yes
+          plugin_isocalendar_duration: full-year
+          committer_branch: metrics
+          committer_message: "chore: update calendar metrics"
+
+      # Achievements (replaces the trophy card)
+      - uses: lowlighter/metrics@latest
+        with:
+          filename: metrics/achievements.svg
+          token: ${{ secrets.GH_TOKEN }}
+          user: mohamedx2
+          base: ""
+          plugin_achievements: yes
+          plugin_achievements_display: compact
+          plugin_achievements_threshold: B
+          plugin_achievements_limit: 8
+          committer_branch: metrics
+          committer_message: "chore: update achievement metrics"

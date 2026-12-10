@@ -257,8 +257,12 @@ mindmap
 ## 📊 GitHub Analytics
 
 <p align="center">
-  <img height="170" src="https://github-readme-stats.vercel.app/api?username=mohamedx2&show_icons=true&theme=tokyonight&include_all_commits=true&count_private=true&hide_border=true&border_radius=12" alt="GitHub stats"/>
-  <img height="170" src="https://github-readme-stats.vercel.app/api/top-langs/?username=mohamedx2&layout=compact&langs_count=8&theme=tokyonight&hide_border=true&border_radius=12" alt="Top languages"/>
+  <img src="https://raw.githubusercontent.com/mohamedx2/mohamedx2/metrics/metrics/overview.svg" alt="GitHub overview" />
+</p>
+
+<p align="center">
+  <img src="https://raw.githubusercontent.com/mohamedx2/mohamedx2/metrics/metrics/languages.svg" alt="Most used languages" />
+  <img src="https://raw.githubusercontent.com/mohamedx2/mohamedx2/metrics/metrics/achievements.svg" alt="GitHub achievements" />
 </p>
 
 <p align="center">
@@ -266,11 +270,7 @@ mindmap
 </p>
 
 <p align="center">
-  <img width="95%" src="https://github-readme-activity-graph.vercel.app/graph?username=mohamedx2&theme=tokyo-night&hide_border=true&radius=12&area=true" alt="Contribution graph" />
-</p>
-
-<p align="center">
-  <img src="https://github-profile-trophy.vercel.app/?username=mohamedx2&theme=tokyonight&no-frame=true&no-bg=true&row=1&column=7" alt="Trophies" />
+  <img src="https://raw.githubusercontent.com/mohamedx2/mohamedx2/metrics/metrics/calendar.svg" alt="Contribution calendar" />
 </p>
 
 ### ⏱️ Weekly Development Breakdown
